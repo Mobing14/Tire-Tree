@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <!-- 網頁基本資訊、Google Fonts 與 CSS 載入順序 -->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>01 / 定義 Definition — TRIE Lab</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="../css/layout.css">
+        <link rel="stylesheet" href="../css/animation.css">
+    </head>
+    <body>
+        <!-- 閱讀進度條容器（原有結構） -->
+        <div class="progress-bar" id="readingProgress"></div>
+        <!-- 共用頂端導覽列：品牌、章節連結、手機選單 -->
+        <header class="site-header">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">T</span>
+                <span>STRUCTURE<span class="brand-light"> / LAB</span></span>
+            </a>
+            <!-- 章節導覽連結；字體及顏色請找 style.css 的 .main-nav -->
+            <nav class="main-nav">
+                <a href="../pages/definition.html">定義</a>
+                <a href="../pages/visualization.html">圖形</a>
+                <a href="../pages/operations.html">運算</a>
+                <a href="../pages/applications.html">日常使用情境</a>
+            </nav>
+            <a class="header-cta" href="../pages/visualization.html">開始探索 ↗</a>
+            <!-- 手機選單開關；事件在 navigation.js -->
+            <button class="menu-toggle" id="menuToggle" aria-label="開啟選單">☰</button>
+        </header>
+        <!-- 本頁主要內容 -->
+        <main id="top">
+            <!-- 內頁主標題；外觀請找 .page-hero h1 -->
+            <section class="page-hero section-shell">
+                <p class="eyebrow">CHAPTER 01 / FOUNDATION</p>
+                <h1>01 / 定義 Definition</h1>
+            </section>
+            <!-- 本頁主要內容區；上下留白在 .content-section -->
+            <section class="content-section section-shell">
+                <!-- 章節標題與摘要；外觀請找 .section-heading h2、.section-summary -->
+                <div class="section-heading">
+                    <h2>Trie 是一種<br><em>字串樹狀結構。</em></h2>
+                    <p class="section-summary">Trie（又稱 Prefix Tree，前綴樹）是一種專門用來儲存字串的樹狀資料結構。它將字串拆成單一字元，依照字元順序建立節點，並讓具有相同前綴的字串共用路徑。</p>
+                </div>
+                <!-- 概念卡片網格；欄數及間距在 .concept-grid -->
+                <div class="concept-grid">
+                    <!-- 單張概念卡片：h3 標題、p 說明 -->
+                    <article class="concept-card concept-card-dark">
+                        <span class="card-index">01 / ROOT</span>
+                        <h3>根節點</h3>
+                        <p>Trie 的起點，通常不代表任何字元。所有字串都從 Root 開始向下延伸。</p>
+                    </article>
+                    <!-- 單張概念卡片：h3 標題、p 說明 -->
+                    <article class="concept-card">
+                        <span class="card-index">02 / NODE & EDGE</span>
+                        <h3>節點與連線</h3>
+                        <p>每個節點代表一個字元，Edge 表示字元之間的連接關係。沿著節點前進即可讀出前綴。</p>
+                    </article>
+                    <!-- 單張概念卡片：h3 標題、p 說明 -->
+                    <article class="concept-card">
+                        <span class="card-index">03 / PREFIX</span>
+                        <h3>共同前綴</h3>
+                        <p>若 CAT、CAR、CARE 都以 CA 開頭，則 C → A 這段路徑可以被三個單字共用。</p>
+                    </article>
+                </div>
+                <!-- 章節標題與摘要；外觀請找 .section-heading h2、.section-summary；此處含行內 style，可調整本區塊的個別間距 -->
+                <div class="section-heading" style="margin-top:70px">
+                    <h2>完整單字需要<br><em>結尾標記。</em></h2>
+                    <p class="section-summary">每個節點可保存 isEndOfWord（是否為單字結尾）布林值。這能區分「某個前綴路徑存在」與「這個字串本身已被儲存」兩種情況。</p>
+                </div>
+                <!-- 補充說明框；外觀請找 .definition-note -->
+                <div class="definition-note">
+                    <span class="note-symbol">!</span>
+                    <p><strong>例子：</strong>若 Trie 儲存 CAT，則 C → A 的路徑存在，但 CA 不一定是完整單字。只有 T 節點被標記為 isEndOfWord = true。</p>
+                </div>
+                <!-- 補充說明框；外觀請找 .definition-note -->
+                <div class="definition-note">
+                    <span class="note-symbol">i</span>
+                    <p><strong>節點常見資料：</strong>children（子節點集合）與 isEndOfWord（單字結尾旗標）。依照實作方式，也可能額外儲存字元、父節點或其他管理資訊。</p>
+                </div>
+                <!-- 下一章／返回首頁連結；外觀使用共用 .button -->
+                <a class="button button-dark next-chapter" href="visualization.html">下一章：圖形結構 →</a>
+            </section>
+        </main>
+        <!-- 共用頁尾：品牌、回到頂端及網站資訊 -->
+        <footer class="site-footer">
+            <div class="section-shell footer-inner">
+                <a class="brand" href="../index.html">
+                    <span class="brand-mark">T</span>
+                    <span>STRUCTURE<span class="brand-light"> / LAB</span></span>
+                </a>
+                <p>TRIE / PREFIX TREE — DATA STRUCTURE NOTES</p>
+                <a href="#top">BACK TO TOP ↑</a>
+            </div>
+            <!-- 頁尾底部文字 -->
+            <div class="section-shell footer-bottom">
+                <span>Educational project · HTML / CSS / JavaScript</span>
+                <span>Designed for learning, built for curiosity.</span>
+            </div>
+        </footer>
+        <!-- 載入 JavaScript；請保留相依檔案順序 -->
+        <script src="../js/navigation.js"></script>
+    </body>
+</html>
