@@ -1252,3 +1252,55 @@ h1 em,h2 em {
         font-size: 42px; /* 字體大小 */
     }
 }
+/* =========================================
+   23. 參考資料 References
+========================================= */
+
+/* 參考資料整體區塊 */
+.references-section {
+    padding-top: 60px;       /* 上方留白 */
+    padding-bottom: 60px;    /* 下方留白 */
+}
+
+/* 參考資料主標題 */
+.references-section h2 {
+    font-size: 36px;         /* 標題大小 */
+    color: #202522;          /* 標題顏色 */
+}
+
+/* 參考資料清單 */
+.references-list {
+    padding-left: 25px;      /* 清單左側縮排 */
+    margin-top: 30px;        /* 上方間距 */
+}
+
+/* 每筆參考資料 */
+.references-list li {
+    margin-bottom: 20px;     /* 每筆資料間距 */
+    padding-bottom: 15px;    /* 下方留白 */
+    border-bottom: 1px solid #dcded6;
+    font-size: 16px;         /* 編號大小 */
+    color: #426c58;          /* 編號顏色 */
+}
+
+/* 參考資料連結 */
+.references-list a {
+    font-size: 18px;         /* 連結文字大小 */
+    font-weight: 600;        /* 文字粗細 */
+    color: #426c58;          /* 連結文字顏色 */
+    text-decoration: none;   /* 隱藏底線 */
+}
+
+/* 滑鼠移至連結時 */
+.references-list a:hover {
+    color: #e7a36e;          /* 滑鼠懸停顏色 */
+    text-decoration: underline;
+}
+
+/* 參考資料說明文字 */
+.references-list p {
+    font-size: 14px;         /* 說明文字大小 */
+    color: #777d76;          /* 說明文字顏色 */
+    margin-top: 6px;         /* 與連結的間距 */
+    line-height: 1.6;        /* 行高 */
+}
