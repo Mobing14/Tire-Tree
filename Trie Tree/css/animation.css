@@ -1,0 +1,62 @@
+/* 樹狀圖動畫。調整動畫速度、縮放與光暈；靜態節點顏色在 style.css。 */
+
+/* 節點出現：透明度與縮放 */
+@keyframes nodePop {
+    0% {
+        opacity: 0; /* 透明度 */
+        transform: scale(.55); /* 位置、縮放等變形 */
+    }
+
+    100% {
+        opacity: 1; /* 透明度 */
+        transform: scale(1); /* 位置、縮放等變形 */
+    }
+}
+
+/* 連線繪製動畫 */
+@keyframes edgeDraw {
+    from {
+        stroke-dashoffset: 30; /* SVG 虛線位移 */
+    }
+
+    to {
+        stroke-dashoffset: 0; /* SVG 虛線位移 */
+    }
+}
+
+.viz-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nodePop .25s ease-out both; /* 動畫名稱、時間與播放方式 */
+}
+
+/* 互動樹狀圖一般連線 */
+.tree-edge {
+    stroke-dasharray: 30; /* SVG 虛線長度 */
+    animation: edgeDraw .35s ease-out both; /* 動畫名稱、時間與播放方式 */
+}
+
+/* 操作中節點配色 */
+.viz-node.active circle {
+    animation: pulse .9s ease-in-out infinite alternate; /* 動畫名稱、時間與播放方式 */
+}
+
+/* 操作節點的橘色光暈 */
+@keyframes pulse {
+    from {
+        filter: drop-shadow(0 0 0 #e8ad7c); /* 濾鏡／光暈 */
+    }
+
+    to {
+        filter: drop-shadow(0 0 7px #e8ad7c); /* 濾鏡／光暈 */
+    }
+}
+
+/* 使用者偏好減少動畫時，縮短動畫與過渡時間 */
+@media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

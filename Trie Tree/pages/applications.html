@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <!-- 網頁基本資訊、Google Fonts 與 CSS 載入順序 -->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>04 / 日常使用情境 — TRIE Lab</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="../css/layout.css">
+        <link rel="stylesheet" href="../css/animation.css">
+    </head>
+    <body>
+        <!-- 閱讀進度條容器（原有結構） -->
+        <div class="progress-bar" id="readingProgress"></div>
+        <!-- 共用頂端導覽列：品牌、章節連結、手機選單 -->
+        <header class="site-header">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">T</span>
+                <span>STRUCTURE<span class="brand-light"> / LAB</span></span>
+            </a>
+            <!-- 章節導覽連結；字體及顏色請找 style.css 的 .main-nav -->
+            <nav class="main-nav">
+                <a href="../pages/definition.html">定義</a>
+                <a href="../pages/visualization.html">圖形</a>
+                <a href="../pages/operations.html">運算</a>
+                <a href="../pages/applications.html">日常使用情境</a>
+            </nav>
+            <a class="header-cta" href="../pages/visualization.html">開始探索 ↗</a>
+            <!-- 手機選單開關；事件在 navigation.js -->
+            <button class="menu-toggle" id="menuToggle" aria-label="開啟選單">☰</button>
+        </header>
+        <!-- 本頁主要內容 -->
+        <main id="top">
+            <!-- 內頁主標題；外觀請找 .page-hero h1 -->
+            <section class="page-hero section-shell">
+                <p class="eyebrow">CHAPTER 04 / REAL-WORLD APPLICATIONS</p>
+                <h1>04 / 日常使用情境</h1>
+            </section>
+            <!-- 本頁主要內容區；上下留白在 .content-section -->
+            <section class="content-section section-shell">
+                <!-- 章節標題與摘要；外觀請找 .section-heading h2、.section-summary -->
+                <div class="section-heading">
+                    <h2>前綴搜尋，<br><em>其實就在生活裡。</em></h2>
+                    <p class="section-summary">當系統需要根據「已輸入的開頭」快速找出可能結果時，Trie 或其變形就能派上用場。</p>
+                </div>
+                <!-- 應用情境卡片網格 -->
+                <div class="application-grid">
+                    <!-- 單張應用情境卡片：圖示、標題、內文 -->
+                    <article class="application-card">
+                        <span class="app-index">A—01 / SEARCH</span>
+                        <div class="app-icon">⌕</div>
+                        <h3>搜尋引擎自動完成</h3>
+                        <p>當使用者輸入「app」，系統可以從 app 對應的前綴節點，繼續找出 apple、application、apply 等候選字。</p>
+                        <span class="app-caption">AUTOCOMPLETE</span>
+                    </article>
+                    <!-- 單張應用情境卡片：圖示、標題、內文 -->
+                    <article class="application-card">
+                        <span class="app-index">A—02 / INPUT</span>
+                        <div class="app-icon">⌨</div>
+                        <h3>手機鍵盤與文字預測</h3>
+                        <p>輸入部分文字後，系統依照目前前綴尋找可能的詞彙，提供文字預測或拼字建議。實際輸入法通常還會結合語言模型等技術。</p>
+                        <span class="app-caption">WORD PREDICTION</span>
+                    </article>
+                    <!-- 單張應用情境卡片：圖示、標題、內文 -->
+                    <article class="application-card">
+                        <span class="app-index">A—03 / DICTIONARY</span>
+                        <div class="app-icon">▤</div>
+                        <h3>電子字典與拼字檢查</h3>
+                        <p>可用於快速判斷單字是否存在、檢查前綴，或列出以特定字母開頭的候選單字。</p>
+                        <span class="app-caption">WORD LOOKUP</span>
+                    </article>
+                    <!-- 單張應用情境卡片：圖示、標題、內文 -->
+                    <article class="application-card">
+                        <span class="app-index">A—04 / NETWORK</span>
+                        <div class="app-icon">⌁</div>
+                        <h3>IP 路由前綴匹配</h3>
+                        <p>Trie 的變形可用於網路路由查詢，例如二進位 Trie 與 Patricia Trie，協助依照 IP 位址前綴尋找路由資訊。</p>
+                        <span class="app-caption">IP PREFIX ROUTING</span>
+                    </article>
+                    <!-- 單張應用情境卡片：圖示、標題、內文 -->
+                    <article class="application-card">
+                        <span class="app-index">A—05 / CONTACT</span>
+                        <div class="app-icon">◎</div>
+                        <h3>聯絡人快速搜尋</h3>
+                        <p>通訊錄可依照姓名開頭快速縮小候選清單，例如輸入「Ch」尋找以相同字母開頭的聯絡人。</p>
+                        <span class="app-caption">CONTACT SEARCH</span>
+                    </article>
+                    <!-- 單張應用情境卡片：圖示、標題、內文 -->
+                    <article class="application-card">
+                        <span class="app-index">A—06 / FILE</span>
+                        <div class="app-icon">⌗</div>
+                        <h3>指令與檔案路徑補全</h3>
+                        <p>命令列工具可根據已輸入的指令或路徑前綴，列出可能的補全項目，減少完整輸入的時間。</p>
+                        <span class="app-caption">AUTO COMPLETION</span>
+                    </article>
+                </div>
+                <!-- 補充說明框；外觀請找 .definition-note；此處含行內 style，可調整本區塊的個別間距 -->
+                <div class="definition-note" style="margin-top:30px">
+                    <span class="note-symbol">i</span>
+                    <p><strong>補充：</strong>Trie 是適合前綴查詢的資料結構，但實際產品可能採用壓縮 Trie、排序索引、快取或其他演算法，並非所有情境都只使用基本 Trie。</p>
+                </div>
+                <!-- 下一章／返回首頁連結；外觀使用共用 .button -->
+                <a class="button button-dark next-chapter" href="../index.html">返回網站首頁 ↑</a>
+            </section>
+        </main>
+        <!-- 共用頁尾：品牌、回到頂端及網站資訊 -->
+        <footer class="site-footer">
+            <div class="section-shell footer-inner">
+                <a class="brand" href="../index.html">
+                    <span class="brand-mark">T</span>
+                    <span>STRUCTURE<span class="brand-light"> / LAB</span></span>
+                </a>
+                <p>TRIE / PREFIX TREE — DATA STRUCTURE NOTES</p>
+                <a href="#top">BACK TO TOP ↑</a>
+            </div>
+            <!-- 頁尾底部文字 -->
+            <div class="section-shell footer-bottom">
+                <span>Educational project · HTML / CSS / JavaScript</span>
+                <span>Designed for learning, built for curiosity.</span>
+            </div>
+        </footer>
+        <!-- 載入 JavaScript；請保留相依檔案順序 -->
+        <script src="../js/navigation.js"></script>
+    </body>
+</html>
